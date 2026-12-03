@@ -1,4 +1,4 @@
-import sharp, { type Exif } from "sharp";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { processImageUpload } from "@/lib/media/processing";
 
@@ -25,13 +25,10 @@ async function gpsTaggedJpeg(): Promise<Buffer> {
   return sharp({
     create: { width: 64, height: 64, channels: 3, background: { r: 120, g: 80, b: 40 } }
   })
-    /* `GPS` is a real EXIF IFD that sharp writes, but its TypeScript `Exif`
-       type only declares the IFD0/IFD1/IFD2/IFD3 keys, so the cast is a
-       type-level accommodation rather than a behavioural one — the assertion
-       below proves the block was genuinely written. */
+    // Sharp uses IFD3 for GPS metadata. Keep this fixture valid for its public API.
     .withExif({
       IFD0: { Make: "TestCam", Model: "HardeningProbe" },
-      GPS: {
+      IFD3: {
         // 5.6508 N, 0.1869 W — the Accra fixture location used elsewhere in
         // this program, so a leak would be recognisable rather than abstract.
         GPSLatitudeRef: "N",
@@ -39,7 +36,7 @@ async function gpsTaggedJpeg(): Promise<Buffer> {
         GPSLongitudeRef: "W",
         GPSLongitude: "0/1 11/1 828/100"
       }
-    } as unknown as Exif)
+    })
     .jpeg()
     .toBuffer();
 }
@@ -53,6 +50,32 @@ describe("upload image processing: EXIF", () => {
     const meta = await sharp(tagged).metadata();
     expect(meta.exif, "the fixture carries no EXIF at all").toBeDefined();
     expect(meta.exif!.length).toBeGreaterThan(0);
+    // Prove that both coordinate fields and their hemisphere references exist,
+    // rather than accepting unrelated camera metadata as a GPS fixture.
+    const exif = meta.exif!;
+    const start = exif.subarray(0, 6).equals(Buffer.from("Exif\0\0")) ? 6 : 0;
+    const little = exif.toString("ascii", start, start + 2) === "II";
+    const u16 = (at: number) => little ? exif.readUInt16LE(at) : exif.readUInt16BE(at);
+    const u32 = (at: number) => little ? exif.readUInt32LE(at) : exif.readUInt32BE(at);
+    const entries = (at: number) => new Map(Array.from({ length: u16(at) }, (_, i) => {
+      const entry = at + 2 + i * 12;
+      return [u16(entry), entry] as const;
+    }));
+    const main = entries(start + u32(start + 4));
+    const pointer = main.get(0x8825);
+    expect(pointer, "GPS IFD pointer is missing").toBeDefined();
+    const gps = entries(start + u32(pointer! + 8));
+    for (const tag of [1, 2, 3, 4]) expect(gps.has(tag), "GPS tag " + tag + " is missing").toBe(true);
+    expect(exif.toString("ascii", gps.get(1)! + 8, gps.get(1)! + 9)).toBe("N");
+    expect(exif.toString("ascii", gps.get(3)! + 8, gps.get(3)! + 9)).toBe("W");
+    for (const tag of [2, 4]) {
+      const entry = gps.get(tag)!;
+      expect(u16(entry + 2)).toBe(5); // RATIONAL
+      expect(u32(entry + 4)).toBe(3); // degrees, minutes, seconds
+      const values = start + u32(entry + 8);
+      expect(values + 24).toBeLessThanOrEqual(exif.length);
+      for (let i = 0; i < 3; i++) expect(u32(values + i * 8 + 4)).toBeGreaterThan(0);
+    }
   });
 
   it("strips GPS EXIF from the stored image", async () => {
