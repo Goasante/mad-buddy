@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { gzipSync, gunzipSync } from "node:zlib";
+import { gzipSync } from "node:zlib";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ isAdmin: vi.fn(), store: vi.fn(), get: vi.fn(), getWithMetadata: vi.fn(), set: vi.fn(), setJSON: vi.fn() }));
 vi.mock("@/lib/shop/auth", async () => ({ ...(await vi.importActual<object>("@/lib/shop/auth")), isAdmin: mocks.isAdmin }));
@@ -47,10 +47,10 @@ describe("Thesis Architect owner-only v0.5.2 preview", () => {
     mocks.isAdmin.mockResolvedValue(true); mocks.getWithMetadata.mockResolvedValue(entry("evil"));
     expect((await GET(request(), context(["OPEN_THESIS_ARCHITECT.html"]))).status).toBe(404);
   });
-  it("serves compressed noncached HTML with file-specific script hashes", async () => {
+  it("serves original noncached HTML with file-specific script hashes", async () => {
     mocks.isAdmin.mockResolvedValue(true); const result = await GET(request(), context(["OPEN_THESIS_ARCHITECT.html"]));
-    expect(result.status).toBe(200); expect(gunzipSync(Buffer.from(await result.arrayBuffer())).toString()).toBe("test");
-    expect(result.headers.get("Content-Encoding")).toBe("gzip");
+    expect(result.status).toBe(200); expect(await result.text()).toBe("test");
+    expect(result.headers.get("Content-Encoding")).toBeNull();
     expect(result.headers.get("Cache-Control")).toBe("private, no-store");
     expect(result.headers.get("Netlify-CDN-Cache-Control")).toBe("no-store");
     expect(result.headers.get("Vary")).toBe("Cookie");
