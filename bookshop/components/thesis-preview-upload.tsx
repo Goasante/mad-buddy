@@ -7,7 +7,7 @@ export default function ThesisPreviewUpload({ files }: { files: Record<string, {
   return <form onSubmit={async event => {
     event.preventDefault();
     const selected = new FormData(event.currentTarget).getAll("files") as File[];
-    setBusy(true); setMessage("Checking the v0.5.2 candidate…");
+    setBusy(true); setMessage("Checking the 1.0.0 package…");
     try {
       const names = Object.keys(files), seen = new Set<string>();
       if (selected.length !== names.length) throw Error(`Select all ${names.length} customer files, including subfolders.`);
@@ -16,7 +16,7 @@ export default function ThesisPreviewUpload({ files }: { files: Record<string, {
         const path = names.find(name => name.split("/").at(-1) === file.name);
         if (!path || seen.has(path) || file.size !== files[path].size) throw Error("Unexpected, duplicate or changed candidate file.");
         const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer())), byte => byte.toString(16).padStart(2, "0")).join("");
-        if (hash !== files[path].sha256) throw Error("A file does not match the v0.5.2 candidate.");
+        if (hash !== files[path].sha256) throw Error("A file does not match the 1.0.0 package.");
         staged.push({ path, file }); seen.add(path);
       }
       for (let i = 0; i < staged.length; i++) {
