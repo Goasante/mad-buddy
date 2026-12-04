@@ -1,7 +1,7 @@
 // Fingerprints only. Customer bytes are uploaded into owner-authenticated storage.
-export const PREVIEW_VERSION = "0.5.2";
-export const PREVIEW_PREFIX = "private-previews/thesis-architect-v0.5.2/";
-export const PACKAGE_SHA256 = "5c8a88e39a010e2f534c9fb14c60673ed3bd94b38143878866abe6d3bc74087f";
+export const PREVIEW_VERSION = "1.0.0";
+export const PREVIEW_PREFIX = "private-previews/thesis-architect-v1.0.0/";
+export const PACKAGE_SHA256 = "c9c2835c455adde5d95f7aa38ec49cea9717dd8e67b3f1352c879d18576816f6";
 export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
   "Bibliography_and_Verification.txt": {
     "sha256": "90fc47461017db5746cd1dbe489301897037b0f0034ac6c3245fc1bb5e9842b5",
@@ -64,8 +64,8 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 343
   },
   "Examples/Route_Worked_Examples.pdf": {
-    "sha256": "bb1344906b5d3397174972c63130f91eff9fbb89e0e89759ca9685e1703e5ce1",
-    "size": 50391
+    "sha256": "2d673d2b9670334c15683565cd08d7fea2f385de7d6449037a5dd8f8da3f8a28",
+    "size": 48889
   },
   "Examples/UNDERGRAD_Connected_Practice.json": {
     "sha256": "1bbeb6fa66a2b2e83ed267ae6f2da95011b0e86f363ba288bf21286762798558",
@@ -80,16 +80,16 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 1566
   },
   "LICENSE.pdf": {
-    "sha256": "ffa84676ce4fd83750e6dfc4c1441217294d23616fe6accabdc12e5bf1e456a6",
-    "size": 44669
+    "sha256": "2001a79a56fa69deed5170d9cd92c425759f282936034b9719ec6c4c861e48c0",
+    "size": 44401
   },
   "LICENSE.txt": {
     "sha256": "559e771f68e34e56bc0d8608d1e57a549f62156906150093f2380ada4587299c",
     "size": 967
   },
   "OPEN_THESIS_ARCHITECT.html": {
-    "sha256": "3f2df1b1729bfea8ae3c1c549686ba608d983230bf13a20e7cdc0a2f9b4bcd19",
-    "size": 5301538
+    "sha256": "bafd33bc38530a1a538179c486f74bbfa888748d91c914183fa62d36566b2944",
+    "size": 5301522
   },
   "PRIVACY.txt": {
     "sha256": "ab8b094dde11357787dced79db4dcbe74eef1f5d0d08c2ba73786afd1ce96618",
@@ -100,43 +100,43 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 2423
   },
   "PROMPT_LIBRARY/ANAL01.txt": {
-    "sha256": "a8cdc234e2b81e7ca38441e919c83e6af80fa3c91a4476a4247816644b6be493",
+    "sha256": "6c609b01199e401b9f6f5471e735ff90dc8d65debfd0ff62b1a53b39f18a23ec",
     "size": 2828
   },
   "PROMPT_LIBRARY/ANAL02.txt": {
-    "sha256": "32c666c1d16d7604e0af5ced389fc3651f93ec5f11d8521bd85d83a147aab1eb",
+    "sha256": "91742c0b41b1b0e0c15b07da9c22e3bf9dac62a33663f95dd97ba0c65e0d03a6",
     "size": 3024
   },
   "PROMPT_LIBRARY/ANAL03.txt": {
-    "sha256": "2743bd57b24bf5350deacde49bc66ce4e27e53af6031ab804892ed2ae9981948",
+    "sha256": "14c3e94faacb49e594bae1d8fdcf8726de98c6515f74bb759071d2ade7097783",
     "size": 2720
   },
   "PROMPT_LIBRARY/CITE01.txt": {
-    "sha256": "687826ef864be6aefc2b482fb37878f9d103c4579920a17d9439b5c43997ac6b",
+    "sha256": "62da3df0d607b3e139fcbf0b7e2705ef2762cc6fcffb66f46488d4b003e690f4",
     "size": 2746
   },
   "PROMPT_LIBRARY/COMM01.txt": {
-    "sha256": "ff6ff9d95a09dac55a247f7ffa9a1ed3ac8e486bd73ca20ec0a65d88efa676eb",
+    "sha256": "334af086f2f9ff262547fce52242d6d7b72297923bd03c857a82784bca4cc69c",
     "size": 2791
   },
   "PROMPT_LIBRARY/DATA01.txt": {
-    "sha256": "4ae5b6d6e39ccba5198b88986723621bc0b99c158f449f2f8e02058065125e11",
+    "sha256": "1e69fe370e6838bde0c951e98ccad7bfebfd2d21e3b4c1d13c0d8aa7048ed941",
     "size": 2762
   },
   "PROMPT_LIBRARY/DATA02.txt": {
-    "sha256": "841eb8c581a43cbd3a3990a54282630bb6fc9720b8040aeb06a1c6d6d9dc2ada",
+    "sha256": "00deeef9d60cf2da8a699fc5c1c2bcf7c82ad6f74c5ccec2f7c11058edbc23f7",
     "size": 2748
   },
   "PROMPT_LIBRARY/DEF01.txt": {
-    "sha256": "c98177cd3864bf506d05fafe53f85074cb14c20dcd6e90d7e74047cd024b0e89",
+    "sha256": "461f5ccbb4b882d66cad470045aff3afc63d3666be6764560e0d941c647b1128",
     "size": 2943
   },
   "PROMPT_LIBRARY/ESS01.txt": {
-    "sha256": "bc9dda65344386bdcd19595835863adebf886076995acf97386b839c1c2b6ce0",
+    "sha256": "c430db0bc054ffff645c95014ec120334233e6ea5f652f19c35363e164beb33a",
     "size": 2745
   },
   "PROMPT_LIBRARY/ESS02.txt": {
-    "sha256": "f20bcafbf16835bdfa540222677dca76389816043797b027e9100d55d5029220",
+    "sha256": "bc21fec2f9e28807a8a84e29583aa039641942bfd848c01609af225d8da7adab",
     "size": 2725
   },
   "PROMPT_LIBRARY/ESSAY_COLLECTION.txt": {
@@ -148,35 +148,35 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 3331
   },
   "PROMPT_LIBRARY/ETH01.txt": {
-    "sha256": "dad4c558cdb55fdca7b82411652a36261add6c66e7bc76e89bee22ce9717ece4",
+    "sha256": "b19a59ae1117fc681f987f805b7fc6a33dfe7c727497dcbc336bd066cb22ed45",
     "size": 2771
   },
   "PROMPT_LIBRARY/EXPT01.txt": {
-    "sha256": "b2ddc4a24468a29028743c6cb1d3ca86050533f9e6a97e39b5bd47737a7dcefd",
+    "sha256": "abeaee7f57332f80c85c681853d738703b78b74738191c3e53c73f62de7d969c",
     "size": 2828
   },
   "PROMPT_LIBRARY/IDEA01.txt": {
-    "sha256": "2586e13ae6c212aa7e0b68aed8fd6c0a36cef8b73200c6657d5730c33cdec9a9",
+    "sha256": "192c07592a4f6990b08fbc844f6815752fb8d2f745c3ef5ee24902907e602868",
     "size": 3056
   },
   "PROMPT_LIBRARY/IDEA02.txt": {
-    "sha256": "9616a9dbacadbac644a635f20a7f375b50d106e9bdb3c82e0c08e97c06ceabf7",
+    "sha256": "e29f27451c6ee3df58a822d30bd12ff16d1a7e547952bb0483099d51e18032a1",
     "size": 3069
   },
   "PROMPT_LIBRARY/LIT01.txt": {
-    "sha256": "313339ae694e2710bd31a31919aa1d2e8b1b0fca22554a660827aa14ce0488ad",
+    "sha256": "2a30c4d5c4ad2596239fd52de1f281bb2702d9128846c94091de81431b258728",
     "size": 2917
   },
   "PROMPT_LIBRARY/LIT02.txt": {
-    "sha256": "c4ac519aa989a928ac50d0a351635eb5eea95d335679e3f492de14b7f1e1da94",
+    "sha256": "25679de53de62c2193a18e7e3be5240ddb89817d5e7520c5aeb0c51c91d46fbb",
     "size": 2900
   },
   "PROMPT_LIBRARY/LIT03.txt": {
-    "sha256": "11ce4ca8383097cde23507b93b113458fb110fd6aad237be9c6c589863b98857",
+    "sha256": "9679b345183705c927432b7f23ef50a1dfdba350eaeb994f497ae62c963761a0",
     "size": 2775
   },
   "PROMPT_LIBRARY/LIT04.txt": {
-    "sha256": "74652a123435b6722dab50373c41c3b4de97b58a82d814e622b28b00fa579fc1",
+    "sha256": "b1b7950890f6f65d6aabcb9d67ab84cfef7e7d8e4beea4f4a1270fb0310f07d0",
     "size": 2711
   },
   "PROMPT_LIBRARY/MASTERS_COLLECTION.txt": {
@@ -184,23 +184,23 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 7977
   },
   "PROMPT_LIBRARY/METH01.txt": {
-    "sha256": "665fa7c31e5199d55d9261a9914c3b79dfef0c9eb5b8d7f86bc8e30e04b5ceb5",
+    "sha256": "55377e9ed988835abc90a26c20b6ed52280d2b754e2687c5b74a0890b8c4e287",
     "size": 3017
   },
   "PROMPT_LIBRARY/METH02.txt": {
-    "sha256": "d8c7d9d30af28cdb72cedffba8da883d4d0d3a01c9113311b7572cf2e5fe1b52",
+    "sha256": "565cea2986c195d9dbda30a9c66fc3d1be1f0482332db3365ee8c32f0938210b",
     "size": 3017
   },
   "PROMPT_LIBRARY/METH03.txt": {
-    "sha256": "5ba203c3373c53885463f0e12041b2c4d58f94b5e4e3e8b70bb2d3fc45cecc3c",
+    "sha256": "9b78b49cc6ee772a5225ddf3c23fc6557fef109e35d0542c8f1694cd987635af",
     "size": 2981
   },
   "PROMPT_LIBRARY/ONB01.txt": {
-    "sha256": "84306756ec0cc670603c35f2599fa05897581e791ce39df4f1aad64bec7ec13f",
+    "sha256": "3ede22e8b5d0f7fa55af6bf48d74617225b859f5bf2530d8185e4a6612317011",
     "size": 2759
   },
   "PROMPT_LIBRARY/ONB02.txt": {
-    "sha256": "f63ab2575e1e19f6952e91d3ea6ebc008364178479834b1b323a9e208a8aa66c",
+    "sha256": "9046d93016d40a9807b7f37995917f4e0809384f93a09707091308503bc1f68c",
     "size": 2792
   },
   "PROMPT_LIBRARY/PHD_COLLECTION.txt": {
@@ -208,11 +208,11 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 7973
   },
   "PROMPT_LIBRARY/PROP01.txt": {
-    "sha256": "f2906616cc395c6b452bbdfff0e84018e142f2a00f8e5ae159614585ee3a11d9",
+    "sha256": "669bd65a38a327c08b55dd21d7fe6ff65c6ff22a000ccecf2ad2a8359aa65f6a",
     "size": 2678
   },
   "PROMPT_LIBRARY/QUES01.txt": {
-    "sha256": "d7a4541a9efd7b56b0de2e2a26ef97937ba6bfab0ca34854b3af97e8ad0168c7",
+    "sha256": "02ef042abdc1e06f40248ebdd7e4c0a3d240c1fee695ac58262e3d0806073848",
     "size": 2841
   },
   "PROMPT_LIBRARY/RESEARCH_ROUTE.txt": {
@@ -220,15 +220,15 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 5702
   },
   "PROMPT_LIBRARY/REV01.txt": {
-    "sha256": "cd60309d1eff80c30a9f93ef67cb31a9b4af7089e8c5f78ad2a0ded031c58082",
+    "sha256": "7ae6034d30b0f0509bbd8c038ab489dab9ab5a3b0824a3b7d7ef12069dfd9942",
     "size": 2878
   },
   "PROMPT_LIBRARY/SUP01.txt": {
-    "sha256": "777a15818efdc1532bc7c815ed0e85b72abaa6ecd94e213964bdc576ffc280b1",
+    "sha256": "ad560e1e7d481c3f953351f02b97f5920a77ec99ab628af993aca816eda960cf",
     "size": 2713
   },
   "PROMPT_LIBRARY/SUP02.txt": {
-    "sha256": "00239e42df94129c6c0f497a110e0f4dcb26e0caea1b206446e7d33eca084884",
+    "sha256": "1777fab95a11ed1bb89213352ac406fe732e232c3a93ba9de2e3bf131d1228c3",
     "size": 3048
   },
   "PROMPT_LIBRARY/UNDERGRAD_COLLECTION.txt": {
@@ -240,28 +240,28 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 56409
   },
   "PROMPT_LIBRARY/WRITE01.txt": {
-    "sha256": "4b7eee9c158425d643535250e138e7351cc73fe5d06b0f94bc0391d42582dfb4",
+    "sha256": "f85e794b0baac2fee1f152a3d4e3bee3bc8ab20ec768231f4eab70c952e6d327",
     "size": 2742
   },
   "PROMPT_LIBRARY/WRITE02.txt": {
-    "sha256": "a1a2196158f0e8deafb162df398e7726aea78a67773808032f599f53c9905685",
+    "sha256": "473953b87ad5eb89dcf27bb6c307f236489b5037f8c63840e8280cf89dc99c4b",
     "size": 2728
   },
   "PROMPT_LIBRARY/WRITE03.txt": {
-    "sha256": "abde12aaf064f47f2fe7b50fbf4cb586696f1451c6d03350597c69b0a5541c4d",
+    "sha256": "f2c00f2028a1741b7d0e251da135d330e3ce972e47dd211e7131137d150d2a4a",
     "size": 2705
   },
   "PROMPT_LIBRARY/WRITE04.txt": {
-    "sha256": "1cbd2504fa9f533c54c28f36abdf01f43944bfdf4056ede34cf2d43a8b7e77ff",
+    "sha256": "da20637513801f885c9c316f391fcd56f10b85db7644733ad7fa19f3901731ca",
     "size": 2842
   },
   "START_HERE.pdf": {
-    "sha256": "da6ca2ccdb980a6932d7d9f903c89612d1d6ae435446c7432228557013f2c8f1",
-    "size": 46416
+    "sha256": "1fcc87686d07d0a7418ad899174a56901ccb1761755f6fb433a780d95e376a07",
+    "size": 46053
   },
   "START_HERE.txt": {
-    "sha256": "56091544e6afe6b19d2fcf2fa2df244ef7119f5955aaeadf070f2ab2c09b280b",
-    "size": 1438
+    "sha256": "0877a91c1747f6d61f1d87dd9c4be958183b868dc39bd3d17848d60774a91f8f",
+    "size": 1570
   },
   "Templates/Method_Change_Impact_Check.csv": {
     "sha256": "18b7a539034dcb83a778c3176299014519f29a544eef25d08146142ac70716a4",
@@ -292,13 +292,13 @@ export const PREVIEW_FILES: Record<string, { sha256: string; size: number }> = {
     "size": 950
   },
   "The_Thesis_Architect_Guide.pdf": {
-    "sha256": "6320a153daa445223b82aafc7b3158f42e42c8a82672a8d8930d47f179b8fc68",
-    "size": 3141839
+    "sha256": "b3acacc829b74cdb915de4c7227b18c0899b4977082234bc91a2654663574317",
+    "size": 3115310
   }
 };
 export const SCRIPT_HASHES: Record<string, string[]> = {
   "OPEN_THESIS_ARCHITECT.html": [
-    "6qZofEUa6tCrqCXpF8EnI09pFdHOIEvkAwkNH/aU2MM="
+    "puP86typaWZmasKO068Dak1cXtP+U1O/rH1aQM6lOaw="
   ],
   "Examples/Connected_Practice_Lab.html": []
 };
