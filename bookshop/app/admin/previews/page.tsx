@@ -10,7 +10,7 @@ export default async function Page() {
     <Link href="/admin">← Publishing desk</Link>
     <p className="eyebrow" style={{ marginTop: 28 }}>GOA / PRIVATE OWNER PREVIEW</p>
     <h1>Private owner previews</h1>
-    <p><Link className="button gold" href="/admin/previews/thesis-architect">The Thesis Architect · v0.5.2 candidate</Link></p>
+    <p><Link className="button gold" href="/admin/previews/thesis-architect">The Thesis Architect · Edition 1.0.0</Link></p>
     <h2>The Student Edge</h2>
     <p>Student Edition 1.0.0. This preview and every companion file require the existing owner login. It creates no commercial listing or public download.</p>
     <p><a className="button gold" href="/admin/previews/student-edge/OPEN_INTERACTIVE_READER.html">Open private reader</a></p>
